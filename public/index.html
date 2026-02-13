@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sigma Search</title>
+    <style>
+        body {
+            /* This is the shooting star image link */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('http://googleusercontent.com/image_collection/image_retrieval/14264097525252822648_0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        h1 { 
+            font-size: 4rem; 
+            text-shadow: 0px 0px 20px rgba(255, 255, 255, 0.6); 
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        .search-container {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            padding: 15px;
+            width: 350px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #357abd;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>SIGMA SEARCH</h1>
+    <div class="search-container">
+        <input type="text" id="url" placeholder="Paste link here (https://...)">
+        <button onclick="go()">Launch</button>
+    </div>
+
+    <script>
+        function go() {
+            const addr = document.getElementById('url').value;
+            if (addr) {
+                // This sends the URL to your proxy engine
+                window.location.href = '/proxy/' + addr;
+            }
+        }
+
+        // Allow pressing "Enter" to search
+        document.getElementById("url").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                go();
+            }
+        });
+    </script>
+</body>
+</html>
